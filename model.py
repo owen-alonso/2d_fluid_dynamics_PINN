@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.autograd as autograd
-import torch.optim as optim
+
 
 def grad(output, input):
     return autograd.grad(
@@ -104,32 +104,3 @@ class Model(nn.Module):
         total_loss = L_x + L_y + L_c + L_bc + L_ic
 
         return total_loss, output
-
-
-batch_size = 512
-T_max = 20
-
-
-model = Model()
-
-optimizer = torch.optim.AdamW(model.net.parameters(), lr=1e-3)
-
-steps = int(input("Steps: "))
-
-model.train()
-
-for i in range(steps):
-    batch = torch.rand(batch_size, 3)
-    batch[:, 2] *= T_max
-    batch.requires_grad_(True)
-
-    optimizer.zero_grad()
-
-    loss, _ = model(batch)
-
-    loss.backward()
-
-    optimizer.step()
-
-    if i % 100 == 0:
-        print(f'Loss: {loss.item():.6f}')
