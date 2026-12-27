@@ -34,9 +34,9 @@ try:
         optimizer.step()
 
         if i % 100 == 0:
-            print(f'Loss: {loss.item():.6f}')
+            print(f'Step: {i} | Loss: {loss.item():.6f}')
 
-    SaveModel()
+    SaveModel(model)
 
 except KeyboardInterrupt:
     SaveModel(model)
