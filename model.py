@@ -25,7 +25,8 @@ class Model(nn.Module):
 
         self.reynolds = 100.0
 
-    def forward(self, input):
+    def forward(self, input, device=torch.device('cpu')):
+        input = input.to(device)
         output = self.net(input)
 
         batch_size = input.size(0)
@@ -63,7 +64,7 @@ class Model(nn.Module):
         bc_input2 = torch.concat([torch.ones(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1)], 1)
         bc_input3 = torch.concat([torch.zeros(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1)], 1)
 
-        bc_input = torch.concat([bc_input1, bc_input2, bc_input3], 0)
+        bc_input = torch.concat([bc_input1, bc_input2, bc_input3], 0).to(device)
 
         bc_out = self.net(bc_input)
 
@@ -74,7 +75,7 @@ class Model(nn.Module):
 
         #top wall
 
-        top_input = torch.concat([torch.rand(batch_size).unsqueeze(1), torch.ones(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1)], 1)
+        top_input = torch.concat([torch.rand(batch_size).unsqueeze(1), torch.ones(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1)], 1).to(device)
 
         top_out = self.net(top_input)
 
@@ -86,7 +87,7 @@ class Model(nn.Module):
 
         #Initial Condition Loss
 
-        ic_input = torch.concat([torch.rand(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1), torch.zeros(batch_size).unsqueeze(1)], 1)
+        ic_input = torch.concat([torch.rand(batch_size).unsqueeze(1), torch.rand(batch_size).unsqueeze(1), torch.zeros(batch_size).unsqueeze(1)], 1).to(device)
 
         ic_out = self.net(ic_input)
 
@@ -101,6 +102,6 @@ class Model(nn.Module):
         L_bc = r_top.mean() + r_walls.mean()
         L_ic = r_ic.mean()
 
-        total_loss = L_x + L_y + L_c + L_bc + L_ic
+        total_loss = 100 * L_x + 100 * L_y + 10 * L_c + L_bc + 10 * L_ic
 
         return total_loss, output

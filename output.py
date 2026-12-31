@@ -1,10 +1,12 @@
 import torch
-from model import Model
 import matplotlib.pyplot as plt
 import numpy as np
+from model_loader import LoadModel
 
-
-model = Model()
+try:
+    model = LoadModel()
+except:
+    print('No Trained Model')
 
 N = 100
 

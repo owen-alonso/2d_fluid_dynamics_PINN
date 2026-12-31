@@ -8,7 +8,7 @@ def SaveModel(model):
 def LoadModel():
     model = Model()
     model.load_state_dict(
-        torch.load("fluid_model.pth", weights_only=True)
+        torch.load("fluid_model.pth", weights_only=True, map_location="cpu")
     )
     print("Model loaded")
     return model
